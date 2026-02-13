@@ -1,118 +1,179 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Base Colors */
-  --background: 0 0% 2%;        /* #050505 - Deep Black */
-  --foreground: 0 0% 98%;       /* #fafafa - White */
-  
-  /* Neon Accents */
-  --neon-green: 111 100% 54%;   /* #39ff14 */
-  --neon-pink: 300 100% 50%;    /* #ff00ff */
-  --neon-cyan: 180 100% 50%;    /* #00ffff */
-  
-  /* Semantic Mapping */
-  --primary: 111 100% 54%;      /* Green default */
-  --primary-foreground: 0 0% 2%;
-  
-  --secondary: 300 100% 50%;    /* Pink secondary */
-  --secondary-foreground: 0 0% 98%;
-  
-  --card: 0 0% 5%;
-  --card-foreground: 0 0% 98%;
-  
-  --popover: 0 0% 5%;
-  --popover-foreground: 0 0% 98%;
-  
-  --muted: 0 0% 12%;
-  --muted-foreground: 0 0% 60%;
-  
-  --accent: 180 100% 50%;       /* Cyan accent */
-  --accent-foreground: 0 0% 2%;
-  
-  --destructive: 0 100% 50%;
-  --destructive-foreground: 0 0% 98%;
-  
-  --border: 0 0% 15%;
-  --input: 0 0% 15%;
-  --ring: 111 100% 54%;
-  
-  --radius: 0px; /* Sharp corners for cyberpunk feel */
+@layer base {
+    :root {
+        --background: 0 0% 4%;
+        /* #0a0a0a */
+        --foreground: 0 0% 98%;
+        --card: 0 0% 6%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 6%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 271 91% 65%;
+        /* purple-500 */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 15%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 15%;
+        --muted-foreground: 0 0% 64%;
+        --accent: 271 91% 65%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 15%;
+        --input: 0 0% 15%;
+        --ring: 271 91% 65%;
+    }
 }
 
 @layer base {
-  body {
-    @apply bg-background text-foreground antialiased selection:bg-neon-green selection:text-black overflow-x-hidden;
-    font-family: 'Inter', sans-serif;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Mono', monospace;
-    @apply uppercase tracking-tight;
-  }
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
 }
 
-@layer utilities {
-  .text-neon-green { color: hsl(var(--neon-green)); }
-  .text-neon-pink { color: hsl(var(--neon-pink)); }
-  .text-neon-cyan { color: hsl(var(--neon-cyan)); }
-  
-  .bg-neon-green { background-color: hsl(var(--neon-green)); }
-  .bg-neon-pink { background-color: hsl(var(--neon-pink)); }
-  .bg-neon-cyan { background-color: hsl(var(--neon-cyan)); }
-  
-  .border-neon-green { border-color: hsl(var(--neon-green)); }
-  .border-neon-pink { border-color: hsl(var(--neon-pink)); }
-  .border-neon-cyan { border-color: hsl(var(--neon-cyan)); }
-  
-  .glow-green {
-    box-shadow: 0 0 10px hsla(111, 100%, 54%, 0.5), 0 0 20px hsla(111, 100%, 54%, 0.3);
-  }
-  
-  .glow-text-green {
-    text-shadow: 0 0 10px hsla(111, 100%, 54%, 0.8);
-  }
-  
-  .glow-text-pink {
-    text-shadow: 0 0 10px hsla(300, 100%, 50%, 0.8);
-  }
-  
-  .cyber-grid {
-    background-size: 40px 40px;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
-  }
-
-  .glitch-hover:hover {
-    animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
-  }
+/* Native smooth scrolling - better performance than Lenis */
+html {
+    scroll-behavior: smooth;
 }
 
-@keyframes glitch-skew {
-  0% { transform: skew(0deg); }
-  20% { transform: skew(-2deg); }
-  40% { transform: skew(2deg); }
-  60% { transform: skew(-1deg); }
-  80% { transform: skew(1deg); }
-  100% { transform: skew(0deg); }
+* {
+    scroll-behavior: smooth;
 }
 
-/* Custom Scrollbar */
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar for dark theme */
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 10px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #050505; 
+    background: #0a0a0a;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #333; 
-  border: 1px solid #39ff14;
+    background: linear-gradient(180deg, #8b5cf6, #ec4899);
+    border-radius: 5px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #39ff14; 
+    background: linear-gradient(180deg, #a78bfa, #f472b6);
+}
+
+/* Glassmorphism utility */
+@layer utilities {
+    .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-dark {
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r;
+    }
+
+    .text-gradient-purple {
+        @apply text-gradient from-purple-400 to-pink-400;
+    }
+
+    .text-gradient-blue {
+        @apply text-gradient from-blue-400 to-purple-400;
+    }
+
+    .text-gradient-green {
+        @apply text-gradient from-green-400 to-emerald-400;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Utility animation classes */
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* Selection color */
+::selection {
+    background: rgba(139, 92, 246, 0.3);
+    color: white;
+}
+
+/* Focus visible */
+:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
 }

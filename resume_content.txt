@@ -1,0 +1,42 @@
+=== PAGE 1 ===
+PUNITH ARADHYA P
+CSE STUDENT
+PUNITH9632070430@GMAIL.COM 9353234271 MALAVALLI,INDIA punith2006 
+INDIAN 17-02-2006 male 
+ABOUT ME
+Aiming to become data analyst with a strong interest in python and machine learning, passionate about 
+solving real-world problems through innovative technology. A dedicated learner eager to contribute to 
+impactful projects and grow in the tech industry
+EDUCATION
+Bachelor of engineering(CSE)
+Maharaja Institute Of Technology,Mysore
+cgpa-8.5sep/2023 – apr/2027
+Mysore,India
+Pre university course,Bharathinagar
+Bharathi,composite
+LANGUAGES
+Kannada English
+SKILLS
+programing
+•python
+•c
+•sqlapplied skills
+•Agentic AI,
+•Model Training,
+PROJECTS
+COW DATABASE MANAGEMENT SYSTEM
+Helping the dairy farms in the management of details of cow and keeping the records of cow.seperate 
+dashbord for admin and user
+pnuemonia detection
+i traninned the model using cnn and efficientnetbios for this projecct and this is like second opinon of is 
+pneumonia is effected or not 
+INTERESTS
+Watching movies Driving car listening music
+ACHIVEMENTS
+Attended the hackathon organized by mit mysore
+Here i have learned how to solve the problem and done some work on that problem
+Attended the hackathon organized by mit thandavapura
+In this i learned how to solve the problem using the generative ai 
+|
+|
+
